@@ -1,0 +1,27 @@
+# YatraBuddy ML Backend
+# Python dependencies for ML recommendation system
+
+# Web Framework
+fastapi==0.109.0
+uvicorn==0.27.0
+
+# ML / Data Science
+numpy==1.26.3
+pandas==2.1.4
+scikit-learn==1.4.0
+scipy==1.11.4
+
+# Deep Learning (for neural collaborative filtering)
+torch==2.2.0
+torchvision==0.17.0
+
+# NLP
+nltk==3.8.1
+
+# Utilities
+pydantic==2.5.3
+python-multipart==0.0.6
+
+# Development
+ipykernel==6.29.0
+jupyter==1.0.0
