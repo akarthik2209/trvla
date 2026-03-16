@@ -1,4 +1,4 @@
-# YatraBuddy - ML Travel Recommendation System
+# TRVLA - ML Travel Recommendation System
 
 ## Quick Setup
 

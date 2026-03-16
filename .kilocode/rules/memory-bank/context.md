@@ -1,10 +1,10 @@
-# Active Context: YatraBuddy - ML Travel Recommendation System
+# Active Context: TRVLA - ML Travel Recommendation System
 
 ## Current State
 
 **Application Status**: ✅ Live - Full-stack ML travel recommendation system
 
-YatraBuddy now has:
+TRVLA now has:
 - **Frontend**: Next.js web app with React (TypeScript)
 - **Backend**: Python ML API with FastAPI
 
@@ -113,7 +113,7 @@ uvicorn src.main:app --host 0.0.0.0 --port 8000
 | Date | Changes |
 |------|---------|
 | Initial | Template created with base setup |
-| Mar 15, 2026 | Built YatraBuddy MVP (Frontend) |
+| Mar 15, 2026 | Built TRVLA MVP (Frontend) |
 | Mar 15, 2026 | Added Python ML Backend with TF-IDF + SVD |
 
 ## Pending / Future

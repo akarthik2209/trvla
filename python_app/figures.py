@@ -1,5 +1,5 @@
 """
-YatraBuddy - Data Visualization Script
+TRVLA - Data Visualization Script
 Generates 9 professional figures for project report
 """
 
@@ -395,7 +395,7 @@ def create_safety_vs_kidfriendly(df):
 # =============================================================================
 def main():
     print("="*60)
-    print("YatraBuddy - Data Visualization Script")
+    print("TRVLA - Data Visualization Script")
     print("Generating 9 Figures for Project Report")
     print("="*60)
     

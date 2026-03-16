@@ -1,4 +1,4 @@
-# YatraBuddy ML Backend
+# TRVLA ML Backend
 # Python dependencies for ML recommendation system
 
 # Web Framework

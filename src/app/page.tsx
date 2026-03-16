@@ -90,7 +90,7 @@ export default function Home() {
             <div className="flex items-center gap-3">
               <span className="text-3xl">🧭</span>
               <div>
-                <h1 className="text-xl font-bold text-white">YatraBuddy</h1>
+                <h1 className="text-xl font-bold text-white">TRVLA</h1>
                 <p className="text-xs text-neutral-400">
                   {seasonInfo.name} • {preferences?.duration === 'weekend' ? 'Weekend Trip' : preferences?.duration === '3days' ? '3 Days' : 'Full Week'}
                 </p>

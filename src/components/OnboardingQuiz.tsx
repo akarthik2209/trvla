@@ -112,7 +112,7 @@ export function OnboardingQuiz({ onComplete }: QuizProps) {
       <div className="p-6">
         <div className="flex items-center gap-2 mb-8">
           <span className="text-2xl">🧭</span>
-          <h1 className="text-2xl font-bold text-white">YatraBuddy</h1>
+          <h1 className="text-2xl font-bold text-white">TRVLA</h1>
         </div>
         
         <div className="flex gap-2 mb-8">

@@ -1,5 +1,5 @@
 """
-YatraBuddy Destination Data
+TRVLA Destination Data
 75+ destinations from Bangalore with full metadata for ML training
 """
 

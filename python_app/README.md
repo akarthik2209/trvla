@@ -1,4 +1,4 @@
-# YatraBuddy - Python Version
+# TRVLA - Python Version
 
 A Flask-based travel destination recommendation application.
 

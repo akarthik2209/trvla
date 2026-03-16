@@ -1,5 +1,5 @@
 """
-YatraBuddy ML API Server
+TRVLA ML API Server
 
 FastAPI server for serving travel recommendations
 using the hybrid recommendation system.
@@ -24,7 +24,7 @@ from data.destinations import (
 
 # Initialize FastAPI app
 app = FastAPI(
-    title="YatraBuddy ML API",
+    title="TRVLA ML API",
     description="AI-Powered Travel Recommendation System API",
     version="1.0.0"
 )
@@ -113,7 +113,7 @@ async def startup_event():
     """Initialize the recommender on startup"""
     global recommender
     print("\n" + "=" * 60)
-    print("🚀 Starting YatraBuddy ML API Server")
+    print("🚀 Starting TRVLA ML API Server")
     print("=" * 60)
     
     try:
@@ -129,7 +129,7 @@ async def startup_event():
 async def root():
     """Root endpoint"""
     return {
-        "message": "Welcome to YatraBuddy ML API",
+        "message": "Welcome to TRVLA ML API",
         "version": "1.0.0",
         "status": "running"
     }
