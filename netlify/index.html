@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRVLA - Travel Recommendations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+        .loading-spinner { border: 4px solid #374151; border-top: 4px solid #10b981; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-neutral-950 min-h-screen text-white">
+    <div id="quiz-view">
+        <div class="p-6">
+            <div class="flex items-center gap-2 mb-8">
+                <span class="text-2xl">🧭</span>
+                <h1 class="text-2xl font-bold">TRVLA</h1>
+            </div>
+            <div class="flex gap-2 mb-8">
+                <div class="h-1 flex-1 rounded-full bg-emerald-500"></div>
+                <div class="h-1 flex-1 rounded-full bg-neutral-800 step" data-step="0"></div>
+                <div class="h-1 flex-1 rounded-full bg-neutral-800 step" data-step="1"></div>
+                <div class="h-1 flex-1 rounded-full bg-neutral-800 step" data-step="2"></div>
+            </div>
+        </div>
+        <div class="px-6 pb-8">
+            <div id="step-content">
+                <h2 class="text-3xl font-bold mb-2" id="step-title">Who's traveling?</h2>
+                <p class="text-neutral-400 mb-8" id="step-subtitle">Select your group type</p>
+                
+                <div id="step-groupType" class="step-panel">
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="selectGroupType('solo')" class="p-6 rounded-2xl border-2 transition-all text-left group-btn" data-value="solo"><span class="text-4xl block mb-3">🎒</span><span class="font-medium">Solo Traveler</span></button>
+                        <button onclick="selectGroupType('couple')" class="p-6 rounded-2xl border-2 transition-all text-left group-btn" data-value="couple"><span class="text-4xl block mb-3">💑</span><span class="font-medium">Couple</span></button>
+                        <button onclick="selectGroupType('family')" class="p-6 rounded-2xl border-2 transition-all text-left group-btn" data-value="family"><span class="text-4xl block mb-3">👨‍👩‍👧</span><span class="font-medium">Family</span></button>
+                        <button onclick="selectGroupType('friends')" class="p-6 rounded-2xl border-2 transition-all text-left group-btn" data-value="friends"><span class="text-4xl block mb-3">👯</span><span class="font-medium">Friends</span></button>
+                    </div>
+                </div>
+
+                <div id="step-budgetTier" class="step-panel hidden">
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="selectBudgetTier('budget')" class="p-6 rounded-2xl border-2 transition-all text-left budget-btn" data-value="budget"><span class="font-medium block">Budget</span><span class="text-emerald-400 text-sm mt-1 block">₹2K - ₹5K</span></button>
+                        <button onclick="selectBudgetTier('moderate')" class="p-6 rounded-2xl border-2 transition-all text-left budget-btn" data-value="moderate"><span class="font-medium block">Moderate</span><span class="text-emerald-400 text-sm mt-1 block">₹5K - ₹10K</span></button>
+                        <button onclick="selectBudgetTier('premium')" class="p-6 rounded-2xl border-2 transition-all text-left budget-btn" data-value="premium"><span class="font-medium block">Premium</span><span class="text-emerald-400 text-sm mt-1 block">₹10K - ₹20K</span></button>
+                        <button onclick="selectBudgetTier('luxury')" class="p-6 rounded-2xl border-2 transition-all text-left budget-btn" data-value="luxury"><span class="font-medium block">Luxury</span><span class="text-emerald-400 text-sm mt-1 block">₹20K+</span></button>
+                    </div>
+                </div>
+
+                <div id="step-duration" class="step-panel hidden">
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="selectDuration('weekend')" class="p-6 rounded-2xl border-2 transition-all duration-btn" data-value="weekend"><span class="font-medium block">Weekend (2 days)</span></button>
+                        <button onclick="selectDuration('3days')" class="p-6 rounded-2xl border-2 transition-all duration-btn" data-value="3days"><span class="font-medium block">3 Days</span></button>
+                        <button onclick="selectDuration('week')" class="p-6 rounded-2xl border-2 transition-all duration-btn" data-value="week"><span class="font-medium block">Full Week</span></button>
+                    </div>
+                </div>
+
+                <div id="step-interests" class="step-panel hidden">
+                    <div class="grid grid-cols-2 gap-3 mb-8">
+                        <button onclick="toggleInterest('Nature & Scenic Views')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Nature & Scenic Views"><span class="text-sm">Nature & Scenic Views</span></button>
+                        <button onclick="toggleInterest('Adventure & Trekking')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Adventure & Trekking"><span class="text-sm">Adventure & Trekking</span></button>
+                        <button onclick="toggleInterest('Beach & Relaxation')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Beach & Relaxation"><span class="text-sm">Beach & Relaxation</span></button>
+                        <button onclick="toggleInterest('Heritage & History')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Heritage & History"><span class="text-sm">Heritage & History</span></button>
+                        <button onclick="toggleInterest('Wildlife & Safari')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Wildlife & Safari"><span class="text-sm">Wildlife & Safari</span></button>
+                        <button onclick="toggleInterest('Spiritual & Temples')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Spiritual & Temples"><span class="text-sm">Spiritual & Temples</span></button>
+                        <button onclick="toggleInterest('Coffee & Plantations')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Coffee & Plantations"><span class="text-sm">Coffee & Plantations</span></button>
+                        <button onclick="toggleInterest('Waterfalls')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Waterfalls"><span class="text-sm">Waterfalls</span></button>
+                        <button onclick="toggleInterest('City & Shopping')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="City & Shopping"><span class="text-sm">City & Shopping</span></button>
+                        <button onclick="toggleInterest('Offbeat & Hidden Gems')" class="p-4 rounded-xl border-2 transition-all text-left interest-btn" data-value="Offbeat & Hidden Gems"><span class="text-sm">Offbeat & Hidden Gems</span></button>
+                    </div>
+                    <button onclick="getRecommendations()" id="finish-btn" disabled class="w-full py-4 rounded-2xl font-semibold text-lg bg-neutral-800 text-neutral-500 cursor-not-allowed">Get My Recommendations →</button>
+                </div>
+            </div>
+
+            <div class="flex justify-between mt-8">
+                <button onclick="goBack()" id="back-btn" disabled class="px-6 py-3 rounded-xl font-medium text-neutral-600 cursor-not-allowed">← Back</button>
+                <button onclick="goNext()" id="next-btn" disabled class="px-8 py-3 rounded-xl font-medium bg-neutral-800 text-neutral-500 cursor-not-allowed">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="results-view" class="hidden">
+        <header class="sticky top-0 z-50 bg-neutral-950/95 backdrop-blur border-b border-neutral-800">
+            <div class="max-w-7xl mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">🧭</span>
+                        <div><h1 class="text-xl font-bold">TRVLA</h1><p class="text-xs text-neutral-400">Winter • <span id="duration-label"></span></p></div>
+                    </div>
+                    <button onclick="restart()" class="px-4 py-2 bg-neutral-800 rounded-lg text-sm">New Search</button>
+                </div>
+            </div>
+        </header>
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <div id="loading" class="hidden flex flex-col items-center justify-center py-20">
+                <div class="loading-spinner mb-6"></div>
+                <h2 class="text-2xl font-bold mb-2">Finding Perfect Destinations...</h2>
+            </div>
+            <div id="results-content">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <aside class="lg:col-span-1">
+                        <div class="sticky top-24">
+                            <div class="bg-neutral-900 rounded-2xl p-5 border border-neutral-800 mb-6">
+                                <h3 class="font-semibold mb-4">Filter Results</h3>
+                                <div class="space-y-4">
+                                    <div><label class="text-sm text-neutral-400">Max Distance (km)</label><input type="number" id="filter-distance" onchange="applyFilters()" class="w-full mt-1 px-3 py-2 bg-neutral-800 border border-neutral-700 rounded-lg text-sm"></div>
+                                    <div><label class="text-sm text-neutral-400">Max Drive Time (hours)</label><input type="number" id="filter-drive-time" onchange="applyFilters()" class="w-full mt-1 px-3 py-2 bg-neutral-800 border border-neutral-700 rounded-lg text-sm"></div>
+                                </div>
+                            </div>
+                            <div class="bg-neutral-900 rounded-2xl p-5 border border-neutral-800">
+                                <h3 class="font-semibold mb-3">Your Preferences</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between"><span class="text-neutral-400">Group</span><span id="pref-group" class="capitalize"></span></div>
+                                    <div class="flex justify-between"><span class="text-neutral-400">Budget</span><span id="pref-budget" class="capitalize"></span></div>
+                                    <div class="flex justify-between"><span class="text-neutral-400">Duration</span><span id="pref-duration" class="capitalize"></span></div>
+                                    <div class="flex flex-wrap gap-1 mt-3" id="pref-interests"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                    <section class="lg:col-span-3">
+                        <div class="flex items-center justify-between mb-6">
+                            <div><h2 class="text-2xl font-bold">Top Recommendations</h2><p class="text-neutral-400 text-sm mt-1">Personalized destinations matched to your preferences</p></div>
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-sm" id="result-count">0 destinations</span>
+                        </div>
+                        <div id="no-results" class="hidden text-center py-12 bg-neutral-900 rounded-2xl border border-neutral-800">
+                            <span class="text-5xl mb-4 block">🔍</span><h3 class="text-xl font-semibold mb-2">No matches found</h3>
+                            <button onclick="clearFilters()" class="px-6 py-2 bg-emerald-500 text-white rounded-lg">Clear Filters</button>
+                        </div>
+                        <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    // DESTINATIONS DATA
+    const destinations = [
+        {id:"coorg",name:"Coorg",description:"The Scotland of India with misty hills, coffee plantations, and lush greenery.",distance_km:265,drive_time_hours:5.5,categories:["hill_station","coffee","nature"],budget_tier:"moderate",best_season:["winter","all_year"],rating:4.7,review_count:12500,avg_hotel_price:4500,image_url:"https://images.unsplash.com/photo-1600619467801-a22fc9356e98?w=800",highlights:["Abbey Falls","Dubare Elephant Camp","Nagarhole National Park"],state:"Karnataka"},
+        {id:"chikmagalur",name:"Chikmagalur",description:"The coffee district of Karnataka with stunning hills, valleys, and adventure activities.",distance_km:245,drive_time_hours:5,categories:["hill_station","coffee","trekking"],budget_tier:"moderate",best_season:["winter","monsoon","all_year"],rating:4.6,review_count:9800,avg_hotel_price:3800,image_url:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800",highlights:["Mullayanagiri Peak","Kalhatti Falls","Baba Budan Giri"],state:"Karnataka"},
+        {id:"mysore",name:"Mysore",description:"The royal city of Karnataka with magnificent palaces, rich heritage, and silk.",distance_km:160,drive_time_hours:3,categories:["heritage","city"],budget_tier:"moderate",best_season:["winter"],rating:4.8,review_count:18500,avg_hotel_price:3500,image_url:"https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?w=800",highlights:["Mysore Palace","Chamundi Hill","Brindavan Gardens"],state:"Karnataka"},
+        {id:"wayanad",name:"Wayanad",description:"Lush green paradise with misty peaks, wildlife, and tribal heritage.",distance_km:280,drive_time_hours:6,categories:["hill_station","wildlife","trekking"],budget_tier:"moderate",best_season:["winter","monsoon"],rating:4.5,review_count:7200,avg_hotel_price:4200,image_url:"https://images.unsplash.com/photo-1607153333879-c174d265f1d2?w=800",highlights:["Chembra Peak","Soochipara Falls","Edakkal Caves"],state:"Kerala"},
+        {id:"ooty",name:"Ooty",description:"The Queen of Hill Stations with Nilgiri mountains, tea gardens, and colonial charm.",distance_km:270,drive_time_hours:6,categories:["hill_station","lake","heritage"],budget_tier:"moderate",best_season:["winter","all_year"],rating:4.4,review_count:15200,avg_hotel_price:4000,image_url:"https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=800",highlights:["Nilgiri Mountain Railway","Botanical Gardens","Ooty Lake"],state:"Tamil Nadu"},
+        {id:"nandi_hills",name:"Nandi Hills",description:"A perfect weekend getaway known for its sunrise views and paragliding.",distance_km:61,drive_time_hours:1.5,categories:["hill_station","trekking"],budget_tier:"budget",best_season:["winter"],rating:4.3,review_count:5800,avg_hotel_price:2500,image_url:"https://images.unsplash.com/photo-1551632811-561732d1e306?w=800",highlights:["Sunrise Point","Tipu Sultan Drop","Nandi Fort"],state:"Karnataka"},
+        {id:"sakleshpur",name:"Sakleshpur",description:"A hidden gem in the Western Ghats with coffee estates and adventure trails.",distance_km:220,drive_time_hours:4.5,categories:["hill_station","coffee","offbeat"],budget_tier:"budget",best_season:["winter","monsoon"],rating:4.4,review_count:3200,avg_hotel_price:2800,image_url:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800",highlights:["Kuruvanthali","Manjarabad Fort","Coffee Plantations"],state:"Karnataka"},
+        {id:"bandipur",name:"Bandipur National Park",description:"A premier wildlife destination home to tigers, elephants, and diverse flora.",distance_km:221,drive_time_hours:4.5,categories:["wildlife"],budget_tier:"moderate",best_season:["winter"],rating:4.6,review_count:4500,avg_hotel_price:5000,image_url:"https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800",highlights:["Tiger Reserve","Elephant Safari","Sunset Point"],state:"Karnataka"},
+        {id:"kabini",name:"Kabini",description:"A wildlife paradise with jungle safaris and riverside resorts.",distance_km:210,drive_time_hours:4,categories:["wildlife","lake"],budget_tier:"premium",best_season:["winter","summer"],rating:4.7,review_count:3800,avg_hotel_price:8500,image_url:"https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800",highlights:["Nagarhole National Park","River Kabini","Night Safari"],state:"Karnataka"},
+        {id:"gokarna",name:"Gokarna",description:"A spiritual beach town with pristine beaches and ancient temples.",distance_km:485,drive_time_hours:8,categories:["beach","spiritual"],budget_tier:"budget",best_season:["winter","summer"],rating:4.5,review_count:8900,avg_hotel_price:2200,image_url:"https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800",highlights:["Om Beach","Kudle Beach","Mahabaleshwar Temple"],state:"Karnataka"},
+        {id:"pondicherry",name:"Pondicherry",description:"The French Riviera of the East with beaches, ashrams, and colonial charm.",distance_km:310,drive_time_hours:6,categories:["beach","heritage","spiritual"],budget_tier:"moderate",best_season:["winter","summer"],rating:4.4,review_count:14500,avg_hotel_price:3800,image_url:"https://images.unsplash.com/photo-1583325958573-3c89e40551ad?w=800",highlights:["Promenade Beach","Aurobindo Ashram","French Quarter"],state:"Puducherry"},
+        {id:"hampi",name:"Hampi",description:"A UNESCO World Heritage site with magnificent ruins of the Vijayanagara Empire.",distance_km:350,drive_time_hours:7,categories:["heritage","trekking"],budget_tier:"budget",best_season:["winter"],rating:4.8,review_count:11200,avg_hotel_price:2500,image_url:"https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800",highlights:["Virupaksha Temple","Vittala Temple","Lotus Mahal"],state:"Karnataka"},
+        {id:"dandeli",name:"Dandeli",description:"An adventure hub in the Western Ghats with river rafting and wildlife.",distance_km:460,drive_time_hours:8,categories:["wildlife","adventure","trekking"],budget_tier:"moderate",best_season:["monsoon","winter"],rating:4.3,review_count:4100,avg_hotel_price:3500,image_url:"https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=800",highlights:["Kali River","Dandeli Wildlife Sanctuary","Syntheri Rocks"],state:"Karnataka"},
+        {id:"jog_falls",name:"Jog Falls",description:"One of India's highest plunge waterfalls, mesmerizing during monsoon.",distance_km:400,drive_time_hours:8,categories:["waterfall","nature"],budget_tier:"budget",best_season:["monsoon"],rating:4.7,review_count:7800,avg_hotel_price:3000,image_url:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800",highlights:["Raja Falls","Devil's Point","Sunset View Point"],state:"Karnataka"},
+        {id:"udupi",name:"Udupi",description:"Famous for its rich culture, pristine beaches, and the Sri Krishna Temple.",distance_km:400,drive_time_hours:7,categories:["beach","spiritual","heritage"],budget_tier:"budget",best_season:["winter","summer"],rating:4.4,review_count:6500,avg_hotel_price:2000,image_url:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800",highlights:["Sri Krishna Temple","Malpe Beach","St. Mary's Island"],state:"Karnataka"},
+        {id:"dharamshala",name:"Dharamshala",description:"The seat of the Dalai Lama with Tibetan culture and Himalayan views.",distance_km:450,drive_time_hours:9,categories:["hill_station","spiritual","heritage"],budget_tier:"moderate",best_season:["winter","summer"],rating:4.5,review_count:9200,avg_hotel_price:4000,image_url:"https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800",highlights:["Tsuglag Khang","McLeod Ganj","Kangra Fort"],state:"Himachal Pradesh"},
+        {id:"kodaikanal",name:"Kodaikanal",description:"The Princess of Hill Stations with misty valleys, lakes, and waterfalls.",distance_km:340,drive_time_hours:7,categories:["hill_station","lake","nature"],budget_tier:"moderate",best_season:["winter","summer"],rating:4.4,review_count:8100,avg_hotel_price:3800,image_url:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800",highlights:["Kodaikanal Lake","Bryant Park","Coaker's Walk"],state:"Tamil Nadu"},
+        {id:"munnar",name:"Munnar",description:"A tea lover's paradise with rolling tea gardens and misty peaks.",distance_km:430,drive_time_hours:8,categories:["hill_station","coffee","nature"],budget_tier:"moderate",best_season:["winter","summer"],rating:4.6,review_count:11800,avg_hotel_price:4500,image_url:"https://images.unsplash.com/photo-1590490359683-658d3d23f972?w=800",highlights:["Tea Gardens","Mattupetty Dam","Anamudi Peak"],state:"Kerala"},
+        {id:"kumarakom",name:"Kumarakom",description:"A serene backwater destination with houseboats and bird sanctuary.",distance_km:480,drive_time_hours:9,categories:["lake","nature","offbeat"],budget_tier:"premium",best_season:["winter"],rating:4.5,review_count:4200,avg_hotel_price:7500,image_url:"https://images.unsplash.com/photo-1563382536164-8b8a8e7e8d2a?w=800",highlights:["Vembanad Lake","Kumarakom Bird Sanctuary","Houseboat Stay"],state:"Kerala"},
+        {id:"alleppey",name:"Alleppey",description:"The Venice of the East famous for its backwaters and houseboats.",distance_km:520,drive_time_hours:9,categories:["lake","nature"],budget_tier:"moderate",best_season:["winter"],rating:4.5,review_count:14500,avg_hotel_price:5000,image_url:"https://images.unsplash.com/photo-1602216056428-0ee61623b8a4?w=800",highlights:["Alleppey Beach","Punnamada Lake","Kumarakom Backwaters"],state:"Kerala"},
+    ];
+
+    // RECOMMENDATION ENGINE
+    const interestToCategory = {
+        "Nature & Scenic Views": ["hill_station","lake","nature"],
+        "Adventure & Trekking": ["trekking","adventure"],
+        "Beach & Relaxation": ["beach"],
+        "Heritage & History": ["heritage"],
+        "Wildlife & Safari": ["wildlife"],
+        "Spiritual & Temples": ["spiritual"],
+        "Coffee & Plantations": ["coffee"],
+        "Waterfalls": ["waterfall"],
+        "City & Shopping": ["city"],
+        "Offbeat & Hidden Gems": ["offbeat"],
+    };
+
+    const groupScores = {
+        solo: {trekking:20,offbeat:25,adventure:20,hill_station:15,beach:15},
+        couple: {hill_station:20,beach:20,nature:15,heritage:15,coffee:15},
+        family: {heritage:25,wildlife:20,hill_station:15,beach:15,lake:10},
+        friends: {beach:20,adventure:25,wildlife:15,hill_station:15,waterfall:10},
+    };
+
+    const budgetPoints = {budget:[0,3000],moderate:[3000,6000],premium:[6000,10000],luxury:[10000,Infinity]};
+    const durationRanges = {weekend:[0,150],"3days":[100,350],week:[250,Infinity]};
+
+    function getScore(dest, prefs) {
+        let score = 0;
+        // Category score
+        prefs.interests.forEach(i => {
+            const cats = interestToCategory[i] || [];
+            cats.forEach(c => { if(dest.categories.includes(c)) score += 30; });
+        });
+        // Group score
+        const gscores = groupScores[prefs.group_type] || {};
+        score += Math.max(...dest.categories.map(c => gscores[c] || 0));
+        if(prefs.group_type === 'family') score += dest.kid_friendly * 3;
+        // Budget score
+        const [minB, maxB] = budgetPoints[prefs.budget_tier] || [0,Infinity];
+        if(minB <= dest.avg_hotel_price && dest.avg_hotel_price < maxB) score += 40;
+        else if(dest.avg_hotel_price < minB) score += 30;
+        // Duration score
+        const [minD, maxD] = durationRanges[prefs.duration] || [0,Infinity];
+        if(minD <= dest.distance_km && dest.distance_km <= maxD) score += 30;
+        else if(dest.distance_km < minD) score += 20;
+        // Rating score
+        score += dest.rating * 4;
+        // Popularity score
+        score += Math.log10(dest.review_count + 1) * 3;
+        // Hidden gem bonus
+        if(dest.review_count < 3000) score += 15;
+        else if(dest.review_count < 5000) score += 8;
+        return score;
+    }
+
+    function getRecommendations(prefs, filters = {}) {
+        let filtered = destinations.filter(d => {
+            if(filters.max_distance && d.distance_km > filters.max_distance) return false;
+            if(filters.max_drive_time && d.drive_time_hours > filters.max_drive_time) return false;
+            return true;
+        });
+        filtered.forEach(d => d._score = getScore(d, prefs));
+        filtered.sort((a,b) => b._score - a._score);
+        return filtered.slice(0,10).map(d => ({...d, match_percentage: Math.min(99, Math.round((d._score/200)*100))}));
+    }
+
+    // UI LOGIC
+    let currentStep = 0;
+    const steps = ["groupType","budgetTier","duration","interests"];
+    let preferences = {group_type:null,budget_tier:null,duration:null,interests:[]};
+
+    function updateUI() {
+        document.querySelectorAll(".step").forEach((el,i) => {el.classList.toggle("bg-emerald-500",i<currentStep);el.classList.toggle("bg-neutral-800",i>=currentStep);});
+        document.querySelectorAll(".step-panel").forEach((el,i) => {el.classList.toggle("hidden",i!==currentStep);});
+        document.getElementById("step-title").textContent = ["Who's traveling?","What's your budget?","How long?","What do you love?"][currentStep];
+        document.getElementById("step-subtitle").textContent = ["Select your group type","Per person for the trip","Duration of your trip","Pick all that interest you"][currentStep];
+        const canProceed = currentStep===0?preferences.group_type:currentStep===1?preferences.budget_tier:currentStep===2?preferences.duration:currentStep===3?preferences.interests.length>=2:false;
+        document.getElementById("back-btn").disabled = currentStep===0;
+        document.getElementById("back-btn").classList.toggle("cursor-not-allowed",currentStep===0);
+        if(currentStep<3){document.getElementById("next-btn").style.display="block";document.getElementById("finish-btn").style.display="none";document.getElementById("next-btn").disabled=!canProceed;document.getElementById("next-btn").classList.toggle("bg-emerald-500",canProceed);document.getElementById("next-btn").classList.toggle("text-white",canProceed);document.getElementById("next-btn").classList.toggle("bg-neutral-800",!canProceed);document.getElementById("next-btn").classList.toggle("text-neutral-500",!canProceed);}else{document.getElementById("next-btn").style.display="none";document.getElementById("finish-btn").style.display="block";document.getElementById("finish-btn").disabled=!canProceed;document.getElementById("finish-btn").classList.toggle("bg-emerald-500",canProceed);document.getElementById("finish-btn").classList.toggle("text-white",canProceed);document.getElementById("finish-btn").classList.toggle("bg-neutral-800",!canProceed);document.getElementById("finish-btn").classList.toggle("text-neutral-500",!canProceed);}
+    }
+
+    function selectGroupType(val){preferences.group_type=val;document.querySelectorAll(".group-btn").forEach(b=>{b.classList.toggle("border-emerald-500",b.dataset.value===val);b.classList.toggle("bg-emerald-500/10",b.dataset.value===val);b.classList.toggle("border-neutral-800",b.dataset.value!==val);b.classList.toggle("bg-neutral-900",b.dataset.value!==val);});setTimeout(()=>{currentStep=1;updateUI();},150);}
+    function selectBudgetTier(val){preferences.budget_tier=val;document.querySelectorAll(".budget-btn").forEach(b=>{b.classList.toggle("border-emerald-500",b.dataset.value===val);b.classList.toggle("bg-emerald-500/10",b.dataset.value===val);b.classList.toggle("border-neutral-800",b.dataset.value!==val);b.classList.toggle("bg-neutral-900",b.dataset.value!==val);});setTimeout(()=>{currentStep=2;updateUI();},150);}
+    function selectDuration(val){preferences.duration=val;document.querySelectorAll(".duration-btn").forEach(b=>{b.classList.toggle("border-emerald-500",b.dataset.value===val);b.classList.toggle("bg-emerald-500/10",b.dataset.value===val);b.classList.toggle("border-neutral-800",b.dataset.value!==val);b.classList.toggle("bg-neutral-900",b.dataset.value!==val);});setTimeout(()=>{currentStep=3;updateUI();},150);}
+    function toggleInterest(val){const idx=preferences.interests.indexOf(val);if(idx>-1)preferences.interests.splice(idx,1);else preferences.interests.push(val);document.querySelectorAll(".interest-btn").forEach(b=>{const s=preferences.interests.includes(b.dataset.value);b.classList.toggle("border-emerald-500",s);b.classList.toggle("bg-emerald-500/10",s);b.classList.toggle("border-neutral-800",!s);b.classList.toggle("bg-neutral-900",!s);});updateUI();}
+    function goBack(){if(currentStep>0){currentStep--;updateUI();}}
+    function goNext(){if(currentStep<3){currentStep++;updateUI();}}
+
+    function getRecommendations(){
+        document.getElementById("quiz-view").classList.add("hidden");
+        document.getElementById("results-view").classList.remove("hidden");
+        document.getElementById("loading").classList.remove("hidden");
+        document.getElementById("results-content").classList.add("hidden");
+        document.getElementById("duration-label").textContent=preferences.duration==="weekend"?"Weekend Trip":preferences.duration==="3days"?"3 Days":"Full Week";
+        document.getElementById("pref-group").textContent=preferences.group_type;
+        document.getElementById("pref-budget").textContent=preferences.budget_tier;
+        document.getElementById("pref-duration").textContent=preferences.duration;
+        document.getElementById("pref-interests").innerHTML=preferences.interests.map(i=>`<span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded text-xs">${i.split(' ')[0]}</span>`).join('');
+        setTimeout(()=>displayResults(getRecommendations(preferences)),800);
+    }
+
+    function displayResults(results){
+        document.getElementById("loading").classList.add("hidden");
+        document.getElementById("results-content").classList.remove("hidden");
+        const grid=document.getElementById("results-grid");
+        document.getElementById("result-count").textContent=`${results.length} destinations`;
+        if(results.length===0){document.getElementById("no-results").classList.remove("hidden");grid.innerHTML="";return;}
+        document.getElementById("no-results").classList.add("hidden");
+        const tierNames={budget:"₹",moderate:"₹₹",premium:"₹₹₹",luxury:"₹₹₹₹"};
+        const tierColors={budget:"text-emerald-400",moderate:"text-blue-400",premium:"text-purple-400",luxury:"text-amber-400"};
+        const rankEmojis=["🥇","🥈","🥉","#4","💎"];
+        grid.innerHTML=results.map((r,i)=>`<div class="bg-neutral-900 rounded-3xl overflow-hidden border border-neutral-800 fade-in">
+            <div class="relative"><img src="${r.image_url}" alt="${r.name}" class="w-full h-48 object-cover"><div class="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent"></div>
+            <div class="absolute top-4 left-4 flex items-center gap-3"><span class="text-2xl">${rankEmojis[i]||'#'+(i+1)}</span><div class="bg-emerald-500 text-white px-3 py-1 rounded-full text-sm font-semibold">${r.match_percentage}% Match</div></div>
+            <div class="absolute top-4 right-4"><span class="text-2xl font-bold ${tierColors[r.budget_tier]}">${tierNames[r.budget_tier]}</span></div>
+            <div class="absolute bottom-4 left-4 right-4"><h3 class="text-2xl font-bold mb-1">${r.name}</h3><p class="text-neutral-300 text-sm">${r.state}</p></div></div>
+            <div class="p-5"><div class="flex flex-wrap gap-2 mb-4">${r.categories.slice(0,3).map(c=>`<span class="px-3 py-1 bg-neutral-800 rounded-full text-xs text-neutral-300">${c.replace(/_/g,' ')}</span>`).join('')}</div>
+            <p class="text-neutral-400 text-sm mb-4 line-clamp-2">${r.description}</p>
+            <div class="flex items-center justify-between text-sm mb-4"><div class="flex gap-4"><span class="text-neutral-400">📍 ${r.distance_km} km</span><span class="text-neutral-400">⏱ ${r.drive_time_hours}h</span></div><span class="text-amber-400">⭐ ${r.rating}</span></div>
+            <div class="flex items-center justify-between text-sm text-neutral-400"><span>₹${r.avg_hotel_price.toLocaleString()}/night</span><span>${r.review_count.toLocaleString()} reviews</span></div></div></div>`).join('');
+    }
+
+    function applyFilters(){const md=document.getElementById("filter-distance").value;const mdt=document.getElementById("filter-drive-time").value;const f={};if(md)f.max_distance=parseInt(md);if(mdt)f.max_drive_time=parseInt(mdt);displayResults(getRecommendations(preferences,f));}
+    function clearFilters(){document.getElementById("filter-distance").value="";document.getElementById("filter-drive-time").value="";displayResults(getRecommendations(preferences));}
+    function restart(){currentStep=0;preferences={group_type:null,budget_tier:null,duration:null,interests:[]};document.querySelectorAll(".group-btn,.budget-btn,.duration-btn").forEach(b=>{b.classList.remove("border-emerald-500","bg-emerald-500/10");b.classList.add("border-neutral-800","bg-neutral-900");});document.querySelectorAll(".interest-btn").forEach(b=>{b.classList.remove("border-emerald-500","bg-emerald-500/10");b.classList.add("border-neutral-800","bg-neutral-900");});document.getElementById("results-view").classList.add("hidden");document.getElementById("quiz-view").classList.remove("hidden");updateUI();}
+    updateUI();
+    </script>
+</body>
+</html>
