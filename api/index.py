@@ -12,7 +12,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YatraBuddy - Travel Recommendations</title>
+    <title>TRVLA - Travel Recommendations</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .fade-in { animation: fadeIn 0.3s ease-in; }
@@ -27,7 +27,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="p-6">
             <div class="flex items-center gap-2 mb-8">
                 <span class="text-2xl">🧭</span>
-                <h1 class="text-2xl font-bold">YatraBuddy</h1>
+                <h1 class="text-2xl font-bold">TRVLA</h1>
             </div>
             <div class="flex gap-2 mb-8" id="progress-steps">
                 <div class="h-1 flex-1 rounded-full bg-emerald-500 transition-all duration-300"></div>
@@ -91,7 +91,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <span class="text-3xl">🧭</span>
-                        <div><h1 class="text-xl font-bold">YatraBuddy</h1><p class="text-xs text-neutral-400">Winter • <span id="duration-label"></span></p></div>
+                        <div><h1 class="text-xl font-bold">TRVLA</h1><p class="text-xs text-neutral-400">Winter • <span id="duration-label"></span></p></div>
                     </div>
                     <button onclick="restart()" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg text-sm transition-colors">New Search</button>
                 </div>
